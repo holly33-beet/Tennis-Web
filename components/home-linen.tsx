@@ -8,8 +8,7 @@ import { fmt } from "@/lib/budget";
 import { BASE } from "@/lib/base-path";
 
 // Home page, "Linen" design (Holly, 2026-12-16): watercolour tennis ball in a pale blue halo with
-// rotating lettering and a travelling light, on cream paper with tennis-court lines (service line +
-// centre service line). Each tap spins the ball, turns the ring of section names and slides the next
+// rotating lettering and a travelling light, on plain cream. Each tap spins the ball, turns the ring of section names and slides the next
 // panel into the right-hand column: Sign up (public), then Budget and Balance sheet (exec code first).
 // Animations are ports of React Bits ideas (CircularText, StarBorder, ClickSpark, SplitFlapText, OrbitImages).
 
@@ -193,8 +192,6 @@ export function HomeLinen() {
 
   return (
     <div className="hl">
-      <div className="hl-grain" aria-hidden />
-      <div className="hl-lines" aria-hidden />
       <div className="hl-side" aria-hidden />
       <div className="hl-title">
         <h1 ref={titleRef} aria-label="Western Tennis Club">
