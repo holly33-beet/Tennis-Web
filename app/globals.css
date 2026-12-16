@@ -263,19 +263,29 @@ details[open] .su-chev{transform:rotate(180deg)}
 .pg-square .pg-inner>.card,.su-gal .pg-inner>.card{aspect-ratio:1/1;margin:0}
 .su-gal .card{color:#1F2228}.su-gal .su-top{padding:24px}.su-gal .su-top .stat{font-size:44px;margin-top:8px}
 /* ---- Member session sign-up (/join, components/member-signup.tsx) ---- */
+.ms-wrap{display:flex;flex-direction:column;gap:16px}
 .ms-h{font-size:30px;line-height:1.1;margin:4px 0 6px}
 .ms-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .ms-count{text-align:right;font-size:18px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ms-count b{font-size:40px;color:var(--ink);font-weight:800}.ms-count .small{display:block}
-.ms-days{display:grid;grid-template-columns:repeat(var(--ms-n,3),minmax(0,1fr));gap:14px;margin:18px 0}
-@media(max-width:700px){.ms-days{grid-template-columns:1fr}}
-.ms-day{border:1px solid var(--line);border-radius:16px;padding:12px 12px 8px;margin:0;min-width:0}
-.ms-day legend{font-weight:800;font-size:16px;padding:0 6px}.ms-day legend span{font-weight:500;color:var(--muted);margin-left:8px;font-size:14px}
-.ms-slot{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:9px 10px;border-radius:12px;cursor:pointer;transition:background .15s}
-.ms-slot:hover{background:#F3F1EA}.ms-slot.on{background:var(--ink);color:#fff}.ms-slot.off{opacity:.4;cursor:not-allowed}
-.ms-slot input{grid-row:span 2;width:17px;height:17px;margin:0;accent-color:var(--yellow)}
-.ms-time{font-weight:700;font-variant-numeric:tabular-nums}.ms-kind{font-size:13px;opacity:.8}
-.ms-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+/* Days share the full width evenly: 2 days = 2 columns, 3 days = 3 (Holly) */
+.ms-days{display:grid;grid-template-columns:repeat(var(--ms-n,3),minmax(0,1fr));gap:14px;margin:16px 0 0}
+@media(max-width:760px){.ms-days{grid-template-columns:1fr}}
+.ms-day{border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.ms-dayhead{display:flex;align-items:baseline;gap:8px;font-size:17px}.ms-dayhead span{color:var(--muted);font-size:14px}
+.ms-hour{border-radius:12px;padding:12px;background:#F6F4EE;transition:background .15s,opacity .15s}
+.ms-hour.on{background:#FFF8C9;box-shadow:inset 0 0 0 2px var(--ink)}
+.ms-hour.off{opacity:.45;filter:grayscale(1)}
+.ms-hourhead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ms-time{font-weight:800;font-variant-numeric:tabular-nums}
+.ms-left{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.ms-title{font-size:13px;font-weight:600;margin:2px 0 8px}
+.ms-bar{height:5px;border-radius:9px;background:#E4E0D4;overflow:hidden;margin-bottom:10px}.ms-bar i{display:block;height:100%;background:var(--ink)}
+.ms-kinds{display:flex;gap:6px;flex-wrap:wrap}
+.ms-kind{flex:1;min-width:0;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 10px;font:600 13px "Inter Tight",sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-kind:hover:not(:disabled){background:#F0EEE6}.ms-kind.on{background:var(--ink);color:#fff}
+.ms-kind:disabled{cursor:not-allowed;border-color:#bbb;color:#999}
+.ms-fields{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px;max-width:420px}
 .ms-fields .field{display:flex;flex-direction:column;gap:6px}
 .ms-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .ms-agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:#444;cursor:pointer}
@@ -283,8 +293,7 @@ details[open] .su-chev{transform:rotate(180deg)}
 .ms-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
 .ms-actions .btn:disabled{opacity:.45;cursor:not-allowed}
 .ms-done{margin:10px 0 14px;padding-left:18px}.ms-done li{padding:3px 0}
-.ms-privacy{margin:14px 0 0}
-@media(max-width:560px){.ms-fields{grid-template-columns:1fr}.ms-h{font-size:24px}}
+@media(max-width:560px){.ms-h{font-size:24px}}
 
 /* Sign up day cards fill the row evenly (Holly, 2026-12-16): N days = N equal columns */
 .su-grid{grid-template-columns:repeat(var(--su-n,3),minmax(0,1fr))}.su-grid>.su-card{grid-column:auto}

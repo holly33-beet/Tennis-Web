@@ -9,7 +9,7 @@ export default function Join() {
   return (
     <main className="ms">
       <h1>Session sign-up.</h1>
-      <p className="lede">Pick your sessions for next week. Members only, max 2 hours a week.</p>
+      <p className="lede">Each session opens one week before it starts. Max 2 hours per member, Monday to Sunday.</p>
       <MemberSignup />
     </main>
   );

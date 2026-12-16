@@ -55,19 +55,24 @@ Code: `public/signups.js` (shared; also inlined in the single HTML file, keep id
 
 ## Member sign-up page (/join), added 2026-12-16
 
-A public page (no exec passcode) where members pick up to 2 sessions for **next week** (Monday to Sunday).
-The Google Form and the exec "Sign up" page are unchanged; website sign-ups show up on the exec page
-as their own week ("Website sign-ups · week of …").
+A public page (no exec passcode) where members sign up for sessions. The Google Form keeps working
+unchanged; both run in parallel and are counted together (Holly, 2026-12-16).
 
-- Sessions and times: `lib/session-schedule.ts` (`WEEKLY_PLAN`, copied from the Week 6 form).
-- Which days have sessions: the court dates in `lib/budget.ts` (2026–27). A week with no court dates shows "No sessions next week".
-- Preview another week: `/join/?week=2027-01-20`.
+Rules (Holly):
+- Each hour opens **exactly 7 days before it starts** (Dec 3, 9 PM opens Nov 26, 9 PM) and stays open until full.
+- One cap per hour, shared by the session types in it: Sun 8–9 = 28 (Beginner Clinic + Open Play),
+  Sun 9–10 = 24, Wed 9–10 = 16 (Beginner Clinic + Beginner Play), Wed 10–11 = 12, Thu 9–10 = 12, Thu 10–11 = 12.
+  Full hours turn grey.
+- Max **2 hours per member per Monday–Sunday week**, Google Form + website together, matched by name. After 2 picks the rest turn grey.
+- Members type their name only. Website sign-ups appear on the exec Sign up page inside the matching Form week.
+- Dates come from the court bookings sheet (2026–27). No booked sessions (winter break, reading weeks) = nothing to sign up for.
 
-To turn on saving (one time, ~5 minutes). Until then the page says "Online sign-up isn't open yet":
-1. Make a new Google Sheet in **your own** Drive (e.g. "WTC website sign-ups"). Copy its ID from the URL (`/d/<ID>/edit`).
-2. Open the Apps Script project → replace the code with the new `signups-apps-script.gs` → Save.
+Where: `lib/session-schedule.ts` (dates, hours, caps) and the same lists at the top of `signups-apps-script.gs`. Keep them in sync.
+Preview another time: `/join/?now=2027-01-21T22:30` (the server still checks the real time).
+
+To turn on saving (one time, ~5 minutes). Until then the page shows the sessions, but signing up says "Online sign-up isn't open yet":
+1. Make a new Google Sheet in **your own** Drive (e.g. "WTC website sign-ups"). Copy its ID from the URL (`/d/<ID>/edit`). Don't put it in the Form folder.
+2. Open the Apps Script project → replace all the code with the new `signups-apps-script.gs` → Save.
 3. Project Settings → Script Properties → add `SIGNUP_SHEET_ID` = that ID.
-4. Deploy → **Manage deployments** → pencil → Version: **New version** → Deploy. Authorise if asked (it now needs to edit your sheet). The `/exec` URL stays the same, so the site needs no change.
-5. Test on `/join/` with a preview week: a tab "Week of YYYY-MM-DD" appears in the sheet. One row per email per week; signing up again with the same email replaces the earlier picks.
-
-Emails are saved in your sheet only. The exec page still gets names and sessions only.
+4. Deploy → **Manage deployments** → pencil → Version: **New version** → Deploy. Authorise if asked (it now edits your sheet). The `/exec` URL stays the same.
+5. The script creates a tab "Website sign-ups" on the first sign-up (one row per person per hour). To remove someone, delete their row.
