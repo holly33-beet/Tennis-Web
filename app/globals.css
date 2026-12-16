@@ -426,7 +426,7 @@ body.home-linen nav,body.home-linen footer{display:none}
 .hl-when{display:flex;gap:8px;align-items:baseline}.hl-when span{color:var(--l-muted);font-size:13px}
 .hl-kinds{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
 .hl-kinds button{flex:1;min-width:0;min-height:36px;padding:6px 10px;border-radius:99px;border:1px solid rgba(58,74,46,.3);background:#fff;color:var(--l-ink);font:500 13px var(--font-body),sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hl-kinds button:hover:not(:disabled){background:var(--l-cream)}
+.hl-kinds button:hover:not(:disabled):not(.on){background:var(--l-cream)}
 .hl-kinds button.on{background:var(--l-ink);color:var(--l-paper);border-color:var(--l-ink)}
 .hl-kinds button:disabled{cursor:not-allowed;color:#9aa08f}
 .hl-agree{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:12px;line-height:1.45;color:#5d6b50;cursor:pointer}
