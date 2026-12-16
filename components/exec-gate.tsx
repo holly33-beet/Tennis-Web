@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // Exec-only gate. Client-side only: it keeps casual visitors out but is NOT real security,
 // because the figures ship in the page bundle. For real protection, host behind a login.
-const CODE = "123"; // temporary passcode (Holly, 2026-11-26); change before sharing
+export const CODE = "123"; // temporary passcode (Holly, 2026-11-26); change before sharing
 
 export function ExecGate({ children }: { children: React.ReactNode }) {
   const [ok, setOk] = useState<boolean | null>(null);
