@@ -183,10 +183,9 @@ export function HomeLinen() {
     setCur(next);
   }, [sparks]);
 
-  // Phones: the Sign up panel opens on its own so the bottom of the screen is never empty (Holly).
+  // The Sign up panel opens on its own about 1 s after load, on phones and desktop, so the panel area is never empty (Holly).
   useEffect(() => {
-    if (!matchMedia("(max-width: 760px)").matches) return;
-    const t = setTimeout(() => { if (curRef.current < 0) open(0); }, 900);
+    const t = setTimeout(() => { if (curRef.current < 0) open(0); }, 1000);
     return () => clearTimeout(t);
   }, [open]);
 

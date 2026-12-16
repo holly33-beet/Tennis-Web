@@ -359,10 +359,10 @@ body.home-linen nav,body.home-linen footer{display:none}
   --sw:clamp(300px,33vw,520px);--cx:calc((100% - var(--sw))*.44);--cy:55%;--h:clamp(180px,34vmin,370px)}
 .hl-grain{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.9;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .29 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* Tennis-court lines: service line across, centre service line down, ball sits on the T */
+/* Tennis-court line: service line across, ball sits on it */
 .hl-lines{position:absolute;inset:0;pointer-events:none;--lw:clamp(9px,1.25vmin,14px);--lc:#fdfcf8}
 .hl-lines::before{content:"";position:absolute;left:0;right:0;top:calc(var(--cy) - var(--lw)/2);height:var(--lw);background:var(--lc);box-shadow:0 1px 0 rgba(58,74,46,.12),0 -1px 0 rgba(58,74,46,.08)}
-.hl-lines::after{content:"";position:absolute;left:calc(var(--cx) - var(--lw)/2);top:var(--cy);bottom:0;width:var(--lw);background:var(--lc);box-shadow:1px 0 0 rgba(58,74,46,.12),-1px 0 0 rgba(58,74,46,.08)}
+/* Vertical centre line under the ball removed (Holly, 2026-12-16): only the horizontal service line stays */
 .hl-side{position:absolute;right:0;top:0;bottom:0;width:var(--sw);background:#E3E0D0;z-index:2;border-left:1px solid rgba(58,74,46,.12)}
 .hl-side::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(58,74,46,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(58,74,46,.03) 0 1px,transparent 1px 4px)}
 .hl-title{position:absolute;top:3%;left:clamp(20px,3vw,44px);right:calc(var(--sw) + clamp(20px,3vw,44px));z-index:6;pointer-events:none;text-align:center}
