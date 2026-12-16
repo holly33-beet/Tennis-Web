@@ -52,3 +52,22 @@ Option B covers one sheet only. Each new weekly sheet would need publishing and 
 
 Code: `public/signups.js` (shared; also inlined in the single HTML file, keep identical),
 `components/signups-view.tsx`, `app/progress/page.tsx`, styles at the end of `app/globals.css`.
+
+## Member sign-up page (/join), added 2026-12-16
+
+A public page (no exec passcode) where members pick up to 2 sessions for **next week** (Monday to Sunday).
+The Google Form and the exec "Sign up" page are unchanged; website sign-ups show up on the exec page
+as their own week ("Website sign-ups · week of …").
+
+- Sessions and times: `lib/session-schedule.ts` (`WEEKLY_PLAN`, copied from the Week 6 form).
+- Which days have sessions: the court dates in `lib/budget.ts` (2026–27). A week with no court dates shows "No sessions next week".
+- Preview another week: `/join/?week=2027-01-20`.
+
+To turn on saving (one time, ~5 minutes). Until then the page says "Online sign-up isn't open yet":
+1. Make a new Google Sheet in **your own** Drive (e.g. "WTC website sign-ups"). Copy its ID from the URL (`/d/<ID>/edit`).
+2. Open the Apps Script project → replace the code with the new `signups-apps-script.gs` → Save.
+3. Project Settings → Script Properties → add `SIGNUP_SHEET_ID` = that ID.
+4. Deploy → **Manage deployments** → pencil → Version: **New version** → Deploy. Authorise if asked (it now needs to edit your sheet). The `/exec` URL stays the same, so the site needs no change.
+5. Test on `/join/` with a preview week: a tab "Week of YYYY-MM-DD" appears in the sheet. One row per email per week; signing up again with the same email replaces the earlier picks.
+
+Emails are saved in your sheet only. The exec page still gets names and sessions only.

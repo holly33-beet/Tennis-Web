@@ -31,3 +31,7 @@ The Progress page reads the Google Form responses on load through an Apps Script
 `components/signups-view.tsx`, config `lib/signups-config.ts` (URL only). The sign-up key is never
 in this repo: it lives in the script's Script Properties, and each exec types it on the page once.
 Setup steps: `SIGNUPS-SETUP.md`.
+
+## Member session sign-up (/join)
+Public page for members to sign up for next week's sessions. Code: `components/member-signup.tsx`,
+`lib/session-schedule.ts`, saving via `doPost` in `signups-apps-script.gs`. Setup: `SIGNUPS-SETUP.md`.

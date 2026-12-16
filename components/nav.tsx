@@ -9,6 +9,7 @@ const links = [
   ["/budget", "Budget"],
   ["/balance", "Balance sheet"],
   ["/progress", "Sign up"],
+  ["/join", "Session sign-up"],
 ] as const;
 
 export function Nav() {

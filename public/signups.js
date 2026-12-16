@@ -174,11 +174,12 @@
       var d = byDay[dk] || (byDay[dk] = (days.push({ day: x.day, date: date, list: [] }), days[days.length - 1]));
       d.list.push({ x: x, time: parts.length > 1 ? parts.slice(1).join(" · ") : x.when });
     });
-    h += '<div class="grid su-grid">' + days.map(function (d) {
+    // Day cards share the full width evenly: 2 days = 2 equal columns, 3 days = 3 (Holly, 2026-12-16).
+    h += '<div class="grid su-grid" style="--su-n:' + Math.max(1, Math.min(days.length, 4)) + '">' + days.map(function (d) {
       var ppl = {}; d.list.forEach(function (it) { it.x.list.forEach(function (n) { ppl[n.toLowerCase()] = 1; }); });
       var nPeople = Object.keys(ppl).length, ok = wk + "|" + (d.day + "|" + d.date).toLowerCase();
       // Collapsible day card (Holly, 2026-11-27): every day starts collapsed; click the summary to show the names.
-      return '<details class="card c3 su-card" data-ok="' + esc(ok) + '"><summary class="su-sum">' +
+      return '<details class="card su-card" data-ok="' + esc(ok) + '"><summary class="su-sum">' +
         '<div class="su-head"><div><div class="label">' + esc(d.day || "Session") + "</div>" +
         '<div class="su-when">' + esc(d.date) + "</div></div>" +
         '<div class="su-total"><div class="stat su-n">' + nPeople + '</div><div class="small">' + (nPeople === 1 ? "person" : "people") + "</div></div></div>" +
