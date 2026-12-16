@@ -28,8 +28,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <footer>Western Tennis Club · Figures copied from the club budget sheet on Nov 26, 2026. Not live.</footer>
         </div>
-        {/* Water ripple on the home background (only runs while body has .home-bg) */}
-        <Script src={`${BASE}/ripple.js`} strategy="afterInteractive" />
         {/* Typography editor: floating Aa button */}
         <Script src={`${BASE}/type-editor.js`} strategy="afterInteractive" />
       </body>
