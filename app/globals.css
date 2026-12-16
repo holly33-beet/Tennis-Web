@@ -352,10 +352,10 @@ main>.lede,section.page>.lede,footer,.su-time,.su-foot,#balance-root>.lede{color
 .ms-bar i{background:var(--l-blue)}.ms-kind{font-family:var(--font-body),sans-serif}
 
 /* ---------- Home: Linen (components/home-linen.tsx) ---------- */
-body.home-linen{overflow:hidden}
+body.home-linen{overflow:hidden;overflow:clip}
 body.home-linen .wrap{max-width:none;padding:0}
 body.home-linen nav,body.home-linen footer{display:none}
-.hl{position:fixed;inset:0;overflow:hidden;background:var(--l-paper);color:var(--l-ink);
+.hl{position:fixed;inset:0;overflow:hidden;overflow:clip;background:var(--l-paper);color:var(--l-ink);
   --sw:clamp(300px,33vw,520px);--cx:calc((100% - var(--sw))*.44);--cy:55%;--h:clamp(180px,34vmin,370px)}
 /* Plain colour backgrounds everywhere, no lines, grain or texture (Holly, 2026-12-16) */
 .hl-side{position:absolute;right:0;top:0;bottom:0;width:var(--sw);background:#E3E0D0;z-index:2}
